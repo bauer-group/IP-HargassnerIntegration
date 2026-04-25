@@ -35,7 +35,7 @@ async def receive_chunks(client, chunks):
     await asyncio.wait_for(client._receiver_loop(), timeout=2)
 
 
-@pytest.mark.parametrize("firmware", ["V14_1HAR_q1"])
+@pytest.mark.parametrize("firmware", ["V14_1HAR_q1", "V10_2HAR_n2"])
 @pytest.mark.parametrize("split_at", ["prefix", "number", "newline", "every_byte"])
 def test_fragmented_message_publishes_only_complete_values(firmware, split_at):
     """No callback may expose a truncated number or a partial parameter set."""

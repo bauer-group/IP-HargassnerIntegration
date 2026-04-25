@@ -5,11 +5,13 @@ from __future__ import annotations
 from copy import deepcopy
 from typing import Any, Final
 
-from . import default
+from . import V10_2HAR_n2, default
 from .definitions import FirmwareDefinitions
 
 # Register sparse overrides here; unspecified fields inherit the default profile.
-FIRMWARE_DEFINITIONS: Final[dict[str, FirmwareDefinitions]] = {}
+FIRMWARE_DEFINITIONS: Final[dict[str, FirmwareDefinitions]] = {
+    "V10_2HAR_n2": V10_2HAR_n2.DEFINITIONS,
+}
 
 
 def get_firmware_definitions(firmware_version: str) -> FirmwareDefinitions:
