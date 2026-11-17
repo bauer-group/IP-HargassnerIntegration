@@ -532,3 +532,55 @@ def test_invalid_role_metadata_reports_configuration_error(
     hass = SimpleNamespace(data={"bauergroup_hargassnerintegration": {entry.entry_id: coordinator}})
     with pytest.raises(ValueError, match=message):
         asyncio.run(sensor_module.async_setup_entry(hass, entry, lambda entities: None))
+
+
+@pytest.mark.parametrize("step", ["user", "init"])
+def test_firmware_forms_serialize_labels_and_accept_version_keys(sensor_module, monkeypatch, step):
+    """Real setup/options schemas expose display labels without changing values.
+
+    Schema libraries are optional test dependencies; HA imports use the same
+    lightweight stubs as the sensor tests.
+    """
+    vol = pytest.importorskip("voluptuous")
+    serializer = pytest.importorskip("voluptuous_serialize")
+    flow_base = type("FlowBase", (), {
+        "__init_subclass__": classmethod(lambda cls, **kwargs: None),
+        "async_show_form": lambda self, **kwargs: kwargs,
+    })
+    config_entries = sys.modules["homeassistant.config_entries"]
+    monkeypatch.setattr(config_entries, "ConfigFlow", flow_base, raising=False)
+    monkeypatch.setattr(config_entries, "OptionsFlow", flow_base, raising=False)
+    monkeypatch.setattr(sys.modules["homeassistant"], "config_entries", config_entries, raising=False)
+    monkeypatch.setattr(sys.modules["homeassistant.core"], "callback", lambda fn: fn, raising=False)
+    for name, attributes in (
+        ("homeassistant.data_entry_flow", {"FlowResult": dict}),
+        ("homeassistant.helpers.config_validation", {"string": str}),
+    ):
+        module = ModuleType(name)
+        module.__dict__.update(attributes)
+        monkeypatch.setitem(sys.modules, name, module)
+    monkeypatch.setattr(sys.modules["homeassistant.const"], "CONF_HOST", "host", raising=False)
+    version = "V10_2HAR_n2"
+    label = "Neo-HV 30 + Nano-PK 20"
+    monkeypatch.setitem(FIRMWARE_DEFINITIONS, version, replace(
+        get_firmware_definitions(version), display_name=label,
+    ))
+    name = "bauergroup_hargassnerintegration.config_flow"
+    path = REPO_ROOT / "custom_components" / "bauergroup_hargassnerintegration" / "config_flow.py"
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    monkeypatch.setitem(sys.modules, name, module)
+    spec.loader.exec_module(module)
+    if step == "user":
+        form = asyncio.run(module.HargassnerConfigFlow().async_step_user())
+    else:
+        flow = module.HargassnerOptionsFlow()
+        flow.config_entry = boiler_context()[0]
+        form = asyncio.run(flow.async_step_init())
+    schema = form["data_schema"]
+    firmware_field = next(field for field in serializer.convert(schema) if field["name"] == "firmware")
+    assert (version, label) in firmware_field["options"]
+    assert ("V14_1HAR_q1", "V14_1HAR_q1") in firmware_field["options"]
+    assert schema({"host": "192.0.2.1", "firmware": version} if step == "user" else {"firmware": version})["firmware"] == version
+    with pytest.raises(vol.Invalid):
+        schema({"host": "192.0.2.1", "firmware": label} if step == "user" else {"firmware": label})
