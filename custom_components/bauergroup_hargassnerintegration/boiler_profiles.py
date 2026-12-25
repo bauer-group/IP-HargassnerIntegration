@@ -267,7 +267,7 @@ LOG_WOOD_STANDARD_SENSORS: list[SensorSpec] = [
     ("BoiZustand_1", "Boilerzustand 1", None, None, "mdi:state-machine"),
     ("BP1", "Boilerpumpe 1", None, None, "mdi:pump"),
     # --- Steuerung ---
-    ("Tplat", "Platinentemperatur", _T, _M, "mdi:chip"),
+    ("Tplat", "Reinigung in", None, _M, "mdi:broom"),
 ]
 
 LOG_WOOD_PROFILE = BoilerProfile(
