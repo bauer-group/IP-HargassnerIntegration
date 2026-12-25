@@ -29,6 +29,7 @@ HEX_WORD = re.compile(r"^[0-9A-F]+$")
 EXPECTED_LENGTHS = {
     "V10_2HAR_n2": 101,  # HV20: 93 analog + 8 digital words (live stream, not DAQ's 99)
     "V10_2HAR_p": 107,  # HV20 on V10.2HAR.p: +6 values from the "RSC" option
+    "V10_2HAR_p_110": 110,  # HV20 on V10.2HAR.p: 3 further values
     "V14_0HAR_q": 120,
     "V14_0d": 171,
     "V14_0m5": 154,
