@@ -5,6 +5,33 @@ Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert
 Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/),
 und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
+## [Unreleased]
+
+### ✨ Added
+
+- **`V10_2HAR_p_110`** – Template für den HV20, der seit Dezember 2026 110 statt 107 Werte sendet. Warmwasser, Boilerpumpe und höchste Anforderung werden wieder richtig gelesen
+- **`V10_2HAR_p_110_sd`** – dieselbe Nachricht mit den Kanalnamen aus dem SD-Karten-Log des Kessels, inklusive Puffer-Sollwerten und Pufferzustand
+- Neues Integrations-Icon, auch im Ordner `brand/` für Home Assistant
+
+### 🐛 Fixed
+
+- Stückholz: der als „Platinentemperatur“ angezeigte Wert heißt jetzt „Reinigung in“ (Stunden bis zur Reinigung)
+
+> Zum Umstellen in den Integrations-Optionen das Firmware-Template `V10_2HAR_p_110_sd` wählen.
+
+## [0.5.3] - 2026-10-12
+
+### ✨ Added
+
+- **Stückholzkessel (HV, Neo-HV)** als eigener Kesseltyp mit eigenen Zuständen, Fehlercodes, Sensoren und Puffer-Energie
+- **`V10_2HAR_p`** – Template für den HV20 mit Firmware V10.2HAR.p
+
+### 🐛 Fixed
+
+- Warmwasser wurde beim HV20 mit V10.2HAR.p aus dem falschen Kanal gelesen
+- Kesselzustände 4 („Zündung“), 9 („Ausbrand“) und 11 („Restwärme“) korrekt benannt
+- `icon.png` liegt als normale Datei im Repository statt als LFS-Verweis
+
 ## [0.5.1] - 2026-09-12
 
 > **⚠️ Wer 0.5.0 installiert hat, sollte direkt auf 0.5.1 gehen.** 0.5.0 hat die
