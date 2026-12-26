@@ -7,3 +7,4 @@
 # Small branding assets HACS/GitHub raw-download without resolving LFS
 # pointers - keep these as plain committed bytes, not LFS.
 custom_components/bauergroup_hargassnerintegration/icon.png -filter -diff -merge -text
+custom_components/bauergroup_hargassnerintegration/brand/*.png -filter -diff -merge -text
