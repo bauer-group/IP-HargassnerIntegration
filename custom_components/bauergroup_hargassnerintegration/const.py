@@ -412,6 +412,7 @@ FIRMWARE_VERSIONS: Final = [
     "V10_2HAR_n2",  # HV20 HW 2.0 (log wood)
     "V10_2HAR_p",  # HV20 HW 2.0, firmware V10.2HAR.p (log wood) - adds RSC option
     "V10_2HAR_p_110",  # same firmware, 110-value message
+    "V10_2HAR_p_110_sd",  # same message, channels named from the SD card log
 ]
 
 # Firmware templates per boiler type. Templates not listed under log wood are
@@ -420,6 +421,7 @@ LOG_WOOD_FIRMWARE_VERSIONS: Final = [
     "V10_2HAR_n2",
     "V10_2HAR_p",
     "V10_2HAR_p_110",
+    "V10_2HAR_p_110_sd",
 ]
 
 
