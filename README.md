@@ -79,6 +79,7 @@
 | HV20, HW 2.0 | V10_2HAR_n2 | 🧪 Community tested (contributed by [@lumpenpancho](https://github.com/lumpenpancho)) |
 | HV20, HW 2.0 (with RSC option) | V10_2HAR_p | 🧪 Community tested (contributed by [@lumpenpancho](https://github.com/lumpenpancho)) |
 | HV20, HW 2.0 (110-value message) | V10_2HAR_p_110 | 🧪 Partly verified, buffer setpoints and buffer state not mapped |
+| HV20, HW 2.0 (110-value message, SD card channel list) | V10_2HAR_p_110_sd | 🧪 Channels named from the boiler's own SD card log, checked against captured messages |
 
 Log-wood boilers get their own boiler-state (ZK) and error-code tables, their own standard sensor set (no pellet-only sensors), and a buffer stored-energy sensor computed from the buffer-stack temperatures. Pick "Log wood" as the boiler type in the config flow to use them.
 
